@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushikaa Enterprises Pvt Ltd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --tint:#EEF5FC;
+  --sand:#D3E4F5;
+  --navy:#0B2E55;
+  --royal:#1F5FA8;
+  --blue:#2A7BC8;
+  --sky:#5BB4F5;
+  --pale:#9CC9F2;
+  --ink:#000000;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'EB Garamond',Georgia,serif;font-size:21px;font-weight:500;line-height:1.7;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--blue)}
+p{margin-bottom:14px}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:600;line-height:1.25;letter-spacing:.03em;color:var(--navy)}
+section{padding:96px 6%;max-width:1040px;margin:0 auto}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:34px;padding-bottom:18px;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;background:linear-gradient(90deg,var(--sky),var(--royal))}
+.script{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:0}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--sand);backdrop-filter:blur(8px)}
+nav .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;max-width:1040px;margin:0 auto;padding:14px 6%}
+nav .logo{display:flex;align-items:center;gap:12px;font-family:'Dancing Script',cursive;font-size:2.2rem;font-weight:700;line-height:1;color:var(--navy);text-decoration:none}
+.logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:24px;list-style:none}
+nav a{color:var(--navy);text-decoration:none;font-family:'Cinzel',Georgia,serif;font-size:.95rem;letter-spacing:.06em}
+nav a:hover{color:var(--blue)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;max-width:none;padding:128px 6%;background:linear-gradient(135deg,var(--sky) 0%,var(--blue) 40%,var(--royal) 72%,var(--navy) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(156,201,242,.16) 46px 47px);pointer-events:none}
+.hero-in{position:relative}
+.hero-logo{display:block;width:136px;height:136px;border-radius:50%;object-fit:cover;margin:0 auto 28px;box-shadow:0 0 0 6px rgba(255,255,255,.14),0 18px 40px rgba(11,46,85,.35)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:18px}
+.hero h1 .script{font-size:1.15em}
+.hero .sub{font-family:'EB Garamond',Georgia,serif;font-style:italic;color:var(--pale);font-size:1.5rem;margin-bottom:10px}
+.hero .tag{opacity:.9;letter-spacing:.02em}
+
+/* About */
+.about .family{font-family:'Cinzel',Georgia,serif;font-size:1.6rem;font-weight:600;letter-spacing:.04em;color:var(--navy);margin-bottom:10px}
+.about p{max-width:70ch}
+.family-panel{font-family:'Cinzel',Georgia,serif;font-size:1.15rem;letter-spacing:.03em;line-height:2;padding:18px 24px;margin:24px 0;border-left:3px solid var(--sky);background:var(--tint)}
+.family-panel strong{color:var(--royal);font-weight:700}
+
+/* Name letters */
+.names-sec{text-align:center}
+.names-sec h2{text-align:center}
+.names-sec h2::after{left:50%;transform:translateX(-50%)}
+.names{display:inline-flex;flex-direction:column;align-items:stretch;text-align:left}
+.block{display:flex;align-items:stretch;justify-content:center}
+.stk{display:flex;flex-direction:column;justify-content:center;background:var(--tint);border-radius:12px;margin:3px 0}
+.stk.l{width:200px;text-align:right;padding-right:24px}
+.stk.r{width:200px;text-align:left;padding-left:24px}
+.stk span{display:flex;align-items:center;height:2.1rem;font-size:1.05rem;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.stk.l span{justify-content:flex-end}
+.stk.r span{justify-content:flex-start}
+.stk.solo span{height:4.2rem}
+.sp{width:64px;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script',cursive;font-weight:700;font-size:3.8rem;line-height:1;color:var(--navy);transform:translateY(-.14em)}
+
+/* Values */
+.values{max-width:none;background:var(--tint);padding-left:max(6%,calc((100% - 1040px)/2 + 6%));padding-right:max(6%,calc((100% - 1040px)/2 + 6%))}
+.values > h2{max-width:1040px;margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:1040px;margin:0 auto}
+.card{background:var(--white);border:1px solid var(--sand);border-top:3px solid var(--sky);box-shadow:0 8px 22px rgba(11,46,85,.07);padding:34px 32px;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 16px 34px rgba(11,46,85,.14)}
+.card h3{font-size:1.6rem;margin-bottom:14px}
+.card p{font-size:1.2rem;color:var(--ink);margin-bottom:12px}
+.card p:last-child{margin-top:auto;margin-bottom:0;padding-top:12px}
+.card a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.card a:hover{color:var(--navy);border-bottom-color:var(--navy)}
+
+/* Contact */
+.contact{background:var(--royal);color:#fff;max-width:none;padding-left:max(6%,calc((100% - 1040px)/2 + 6%));padding-right:max(6%,calc((100% - 1040px)/2 + 6%))}
+.contact .inner{max-width:1040px;margin:0 auto}
+.contact h2{color:#fff}
+.contact h2::after{background:linear-gradient(90deg,var(--pale),#fff)}
+.contact p{font-size:1.3rem;margin-bottom:12px}
+.contact a{color:var(--pale);text-decoration:none}
+.contact a:hover{color:#fff;text-decoration:underline}
+
+/* Footer */
+footer{background:var(--navy);color:#CFE0F2;text-align:center;padding:48px 6%;font-size:1.1rem}
+footer p{margin-bottom:8px}
+footer .script{font-size:1.6rem;color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:768px){
+  section{padding:64px 6%}
+  nav ul{gap:14px}
+  .grid{grid-template-columns:1fr}
+  .family-panel{font-size:1rem}
+  .sp{width:48px;font-size:2.6rem}
+  .stk.l,.stk.r{width:120px}
+  .stk span{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a href="#home" class="logo"><img class="logo-img" src="sushikaa-logo.png" alt="" aria-hidden="true">Sushikaa</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#businesses">Businesses</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-in">
+    <img class="hero-logo" src="sushikaa-logo.png" alt="Sushikaa logo">
+    <h1><span class="script">Sushikaa</span> Enterprises Pvt Ltd</h1>
+    <p class="sub">Celebrating Unity, Forging Growth.</p>
+    <p class="tag">Three Brothers, One Vision, Infinite Horizons.</p>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+  <p class="family">We are the Aavula Family.</p>
+  <p>The brothers are Girish Kumar, Dinesh and Avinash.</p>
+  <p>Sushikaa Enterprises Pvt Ltd is a parent company built on family trust, with three brothers leading one shared vision. Our businesses span building materials and grooming, and we continue to grow with the same care and discipline.</p>
+  <p class="family-panel"><strong>The Sushikaa Family:</strong> Dhanvik &middot; Dharshik &middot; Dharvik &middot; Moulik &middot; Sujatha &middot; Sudhakar &middot; Jo Druthika &middot; Asha &middot; Dinesh &middot; Avinash &middot; Monavi &middot; Girish Kumar &middot; Harshini</p>
+</section>
+
+<section class="names-sec" id="name">
+  <h2>Sushikaa, Written in Family</h2>
+  <div class="names">
+
+    <div class="block">
+      <div class="stk l "><span>&nbsp;</span><span>&nbsp;</span></div>
+      <div class="sp">S</div>
+      <div class="stk r "><span>udhakar</span><span>ujatha</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l "><span>Mo</span><span>Jo Dr</span></div>
+      <div class="sp">u</div>
+      <div class="stk r "><span>lik</span><span>thika</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l solo"><span>Dhar</span></div>
+      <div class="sp">s</div>
+      <div class="stk r solo"><span>hik</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l "><span>Hars</span><span>As</span></div>
+      <div class="sp">h</div>
+      <div class="stk r "><span>ini</span><span>a</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l "><span>Gir</span><span>D</span></div>
+      <div class="sp">i</div>
+      <div class="stk r "><span>sh Kumar</span><span>nesh</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l solo"><span>Dhanvi</span></div>
+      <div class="sp">k</div>
+      <div class="stk r solo"><span>&nbsp;</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l "><span>Mon</span><span>Dh</span></div>
+      <div class="sp">a</div>
+      <div class="stk r "><span>vi</span><span>rvik</span></div>
+    </div>
+
+    <div class="block">
+      <div class="stk l solo"><span>Avin</span></div>
+      <div class="sp">a</div>
+      <div class="stk r solo"><span>sh</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="values" id="values">
+  <h2>Our Values</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Motto</h3>
+      <p>Driven by a Shared Vision, we, the Three Brothers, stand shoulder to shoulder as the architects of a legacy. With unwavering togetherness as our foundation, we embark on a journey where our collective strength knows no bounds.</p>
+    </div>
+    <div class="card">
+      <h3>Commitment</h3>
+      <p>Our commitment to growth is unwavering, and our determination to expand into multiple areas is resolute. We see each challenge as an opportunity, each milestone as a stepping stone, and each success as a testament to our shared purpose.</p>
+    </div>
+    <div class="card">
+      <h3>Togetherness</h3>
+      <p>With unity as our compass, togetherness as our strength, and boundless ambition as our guiding star, we forge ahead into the future, a future where the Three Brothers' legacy continues to grow, prosper, and inspire.</p>
+    </div>
+    <div class="card">
+      <h3>Vision</h3>
+      <p>Our company is not just a business; where unity breeds success, where togetherness fuels innovation, and where growth knows no limits. Welcome to a journey where three brothers dare to dream, and together, we achieve the extraordinary.</p>
+    </div>
+  </div>
+</section>
+
+<section id="businesses">
+  <h2>Our Businesses</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>GDA Enterprises</h3>
+      <p>Steel and cement store supplying construction materials.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=GDA+ENTERPRISES+Kollagunta+Andhra+Pradesh" target="_blank" rel="noopener">Kollagunta</a></p>
+    </div>
+    <div class="card">
+      <h3>Cheap &amp; Best Mens Salon</h3>
+      <p>Affordable, quality haircuts and grooming.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheap+%26+Best+Mens+Salon+Guntur+Brodipet" target="_blank" rel="noopener">Guntur</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="inner">
+    <h2>Contact Us</h2>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Aavula+family+house+Alathur+Annur+Andhra+Pradesh" target="_blank" rel="noopener">1-49, Alathur, Annur, Karvetinagaram, Chittoor, Andhra Pradesh, India, 517582</a></p>
+    <p>Phone: <a href="tel:+919949522292">+91 9949522292</a></p>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Sushikaa</span>
+  <p>Celebrating Unity, Forging Growth. Three Brothers, One Vision, Infinite Horizons.</p>
+  <p>© 2026 Sushikaa Enterprises Pvt Ltd. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
