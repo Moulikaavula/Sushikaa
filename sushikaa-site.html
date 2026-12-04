@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushikaa Enterprises Pvt Ltd</title>
+<meta name="description" content="Sushikaa Enterprises Pvt Ltd, a family-led parent company with businesses in building materials and grooming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --tint:#F4F8FC;
+  --sand:#DCE8F5;
+  --navy:#0B2E55;
+  --royal:#1F5FA8;
+  --blue:#2A7BC8;
+  --sky:#5BB4F5;
+  --pale:#9CC9F2;
+  --ink:#1A2433;
+  --muted:#55657C;
+  --radius:14px;
+  --wrap:1120px;
+  --gutter:clamp(20px,5vw,48px);
+  --shadow-sm:0 1px 2px rgba(11,46,85,.05),0 4px 14px rgba(11,46,85,.05);
+  --shadow-md:0 2px 4px rgba(11,46,85,.04),0 18px 36px rgba(11,46,85,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:19px;line-height:1.6;color:var(--ink);background:var(--white);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:var(--royal)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:600;line-height:1.2;letter-spacing:.04em;color:var(--navy)}
+p{margin-bottom:14px}
+.script{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:0}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.band{padding:104px 0}
+.band--tint{background:var(--tint)}
+
+.eyebrow{
+  display:inline-block;font-family:'Cinzel',Georgia,serif;font-size:.74rem;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;
+}
+.section-title{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:16px}
+.section-head{margin-bottom:56px;max-width:640px}
+.section-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.lead{font-size:1.2rem;color:var(--muted);max-width:60ch}
+.section-head--center .lead{margin:0 auto}
+.rule{display:block;width:56px;height:3px;margin-top:20px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--royal))}
+.section-head--center .rule{margin-left:auto;margin-right:auto}
+
+/* ---------- Navigation ---------- */
+.site-nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--sand);
+}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.brand-logo{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.brand-name{font-family:'Dancing Script',cursive;font-weight:700;font-size:2rem;line-height:1}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{
+  font-family:'Cinzel',Georgia,serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--navy);text-decoration:none;position:relative;padding:6px 0;transition:color .2s;
+}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Cinzel',Georgia,serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;padding:12px 22px;border-radius:999px;
+  transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.btn svg{width:15px;height:15px;flex:none}
+.btn--solid{background:var(--royal);color:#fff;box-shadow:0 6px 18px rgba(31,95,168,.28)}
+.btn--solid:hover{background:var(--navy);transform:translateY(-1px)}
+.btn--ghost{color:var(--navy);border:1px solid var(--sand);background:#fff}
+.btn--ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;text-align:center;
+  padding:136px 0 120px;
+  background:linear-gradient(135deg,var(--sky) 0%,var(--blue) 35%,var(--royal) 70%,var(--navy) 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(156,201,242,.13) 46px 47px);
+}
+.hero::after{
+  content:"";position:absolute;left:50%;bottom:-220px;transform:translateX(-50%);
+  width:min(1000px,150%);height:440px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);
+}
+.hero .wrap{position:relative;z-index:1;animation:rise .9s ease both}
+.hero-logo{width:124px;height:124px;border-radius:50%;object-fit:cover;margin:0 auto 30px;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 20px 44px rgba(11,46,85,.35)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:.05em;margin-bottom:18px}
+.hero h1 .script{font-size:1.18em}
+.hero .sub{font-style:italic;color:var(--pale);font-size:1.5rem;margin-bottom:10px}
+.hero .tag{font-family:'Cinzel',Georgia,serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px}
+.hero .btn--ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.hero .btn--ghost:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+.hero .btn--solid{background:#fff;color:var(--navy);box-shadow:0 8px 22px rgba(11,46,85,.25)}
+.hero .btn--solid:hover{background:var(--tint);color:var(--navy)}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+.family-name{font-family:'Cinzel',Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--navy);letter-spacing:.03em;margin-bottom:12px}
+.about-text p{color:var(--muted);max-width:60ch}
+.about-text p.brothers{color:var(--ink);font-weight:500}
+.family-card{
+  background:#fff;border:1px solid var(--sand);border-radius:var(--radius);
+  padding:36px 36px 34px;box-shadow:var(--shadow-sm);position:relative;
+}
+.family-card::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:3px;border-radius:3px;background:linear-gradient(var(--sky),var(--royal))}
+.family-card h3{font-size:1rem;letter-spacing:.16em;text-transform:uppercase;color:var(--royal);margin-bottom:14px;font-family:'Cinzel',Georgia,serif}
+.family-card p{font-size:1.1rem;line-height:2;color:var(--ink);margin:0}
+.family-card .dot{color:var(--sky);padding:0 2px}
+
+/* ---------- Name ---------- */
+.name-band{background:linear-gradient(180deg,#fff 0%,var(--tint) 100%)}
+.names{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:820px;margin:0 auto}
+.block{display:flex;align-items:stretch;justify-content:center}
+.stk{
+  display:flex;flex-direction:column;justify-content:center;flex:1 1 0;
+  background:#fff;border:1px solid var(--sand);border-radius:12px;
+  margin:4px 0;padding:6px 18px;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.stk:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stk.l{text-align:right;padding-right:22px}
+.stk.r{text-align:left;padding-left:22px}
+.stk span{display:flex;align-items:center;height:2rem;font-family:'Cinzel',Georgia,serif;font-size:1.02rem;letter-spacing:.07em;line-height:1;white-space:nowrap;color:var(--navy)}
+.stk.l span{justify-content:flex-end}
+.stk.r span{justify-content:flex-start}
+.stk.solo span{height:3.1rem}
+.sp{
+  width:60px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:'Dancing Script',cursive;font-weight:700;font-size:3.2rem;line-height:1;
+  color:var(--royal);transform:translateY(-.08em);
+}
+.name-note{text-align:center;margin-top:36px;color:var(--muted);font-style:italic}
+
+
+/* ---------- Split layout: names + about side by side ---------- */
+.split-band{padding:96px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:stretch}
+.split-about{display:flex;flex-direction:column;justify-content:center;padding:8px 0}
+.split-about .family-card{margin-top:28px}
+.glance{margin-top:auto;padding-top:28px}
+.glance-title{font-family:'Cinzel',Georgia,serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.glance-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.glance-item{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.glance-item .k{display:block;font-family:'Cinzel',Georgia,serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.glance-item .v{display:block;font-size:1.08rem;color:var(--navy);line-height:1.4}
+.split-about .about-text .lead-line{margin-bottom:0}
+.split-col{min-width:0}
+.split-names{background:linear-gradient(180deg,#fff 0%,var(--tint) 100%);border:1px solid var(--sand);border-radius:var(--radius);padding:44px 36px;box-shadow:var(--shadow-sm)}
+.section-head--left{margin-bottom:28px;max-width:none}
+.section-head--left .section-title{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:6px}
+.split-names .section-head--left .rule{margin-top:14px;width:48px}
+.split-names .names{max-width:none;margin:0}
+.split-about .eyebrow{margin-bottom:14px}
+.split-about .family-name{margin-bottom:10px}
+
+/* ---------- Values ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{
+  position:relative;background:#fff;border:1px solid var(--sand);border-radius:var(--radius);
+  padding:40px 38px 38px;box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--royal))}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.card .num{display:block;font-family:'Cinzel',Georgia,serif;font-size:.74rem;letter-spacing:.22em;color:var(--blue);margin-bottom:12px}
+.card h3{font-size:1.5rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:1.08rem;margin:0}
+
+/* ---------- Businesses ---------- */
+.biz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.biz{
+  background:#fff;border:1px solid var(--sand);border-radius:var(--radius);
+  padding:40px 38px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.biz:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.biz .type{
+  display:inline-block;align-self:flex-start;font-family:'Cinzel',Georgia,serif;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--royal);
+  background:var(--tint);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;margin-bottom:18px;
+}
+.biz h3{font-size:1.5rem;margin-bottom:10px}
+.biz p{color:var(--muted);font-size:1.08rem;margin-bottom:26px;flex:1}
+.biz .btn{align-self:flex-start}
+
+/* ---------- Contact ---------- */
+.contact{background:linear-gradient(135deg,var(--royal) 0%,var(--navy) 100%);color:#fff}
+.contact .section-title{color:#fff}
+.contact .eyebrow{color:var(--pale)}
+.contact .rule{background:linear-gradient(90deg,var(--pale),#fff)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.contact-item{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);
+  padding:34px 32px;transition:background .2s ease;
+}
+.contact-item:hover{background:rgba(255,255,255,.14)}
+.contact-item .label{display:block;font-family:'Cinzel',Georgia,serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pale);margin-bottom:10px}
+.contact-item p{font-size:1.15rem;line-height:1.5;margin:0}
+.contact-item a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.contact-item a:hover{border-bottom-color:#fff}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy);color:#CFE0F2;padding:56px 0 40px}
+.footer-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.footer-brand{font-family:'Dancing Script',cursive;font-weight:700;font-size:2rem;color:#fff;line-height:1}
+.site-footer p{margin:0;opacity:.9;font-size:1rem}
+.site-footer .copy{font-size:.88rem;opacity:.6;margin-top:14px}
+
+/* ---------- Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .split{grid-template-columns:1fr;gap:48px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .band{padding:84px 0}
+}
+@media (max-width:768px){
+  .band{padding:72px 0}
+  .site-nav .wrap{flex-direction:column;justify-content:center;gap:8px;padding-top:12px;padding-bottom:12px;min-height:0}
+  .nav-links{gap:18px;flex-wrap:wrap;justify-content:center}
+  .nav-links a{font-size:.72rem}
+  .grid,.biz-grid,.contact-grid{grid-template-columns:1fr}
+  .card,.biz{padding:32px 26px}
+  .family-card{padding:28px 24px}
+  .split-names{padding:32px 20px}
+  .section-head{margin-bottom:40px}
+  .stk.l,.stk.r{padding-left:10px;padding-right:10px}
+  .stk span{font-size:.84rem;height:1.6rem}
+  .stk.solo span{height:2.4rem}
+  .sp{width:34px;font-size:2.2rem}
+}
+@media (max-width:420px){
+  .stk span{font-size:.74rem;letter-spacing:.03em}
+  .sp{width:26px;font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="Sushikaa home">
+      <img class="brand-logo" src="sushikaa-logo.png" alt="" aria-hidden="true">
+      <span class="brand-name">Sushikaa</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#name">Name</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#businesses">Businesses</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <img class="hero-logo" src="sushikaa-logo.png" alt="Sushikaa logo">
+    <h1><span class="script">Sushikaa</span> Enterprises Pvt Ltd</h1>
+    <p class="sub">Celebrating Unity, Forging Growth.</p>
+    <p class="tag">Three Brothers, One Vision, Infinite Horizons.</p>
+    <div class="hero-actions">
+      <a class="btn btn--solid" href="#businesses">Explore our businesses</a>
+      <a class="btn btn--ghost" href="#contact">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<section class="band split-band reveal" id="about">
+  <div class="wrap split">
+    <div class="split-col split-names" id="name">
+      <div class="section-head section-head--left">
+        <span class="eyebrow">Our Name</span>
+        <h2 class="section-title">Sushikaa, Written in Family</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="names">
+
+      <div class="block">
+        <div class="stk l"><span>&nbsp;</span><span>&nbsp;</span></div>
+        <div class="sp">S</div>
+        <div class="stk r"><span>udhakar</span><span>ujatha</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l"><span>Mo</span><span>Jo Dr</span></div>
+        <div class="sp">u</div>
+        <div class="stk r"><span>lik</span><span>thika</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l solo"><span>Dhar</span></div>
+        <div class="sp">s</div>
+        <div class="stk r solo"><span>hik</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l"><span>Hars</span><span>As</span></div>
+        <div class="sp">h</div>
+        <div class="stk r"><span>ini</span><span>a</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l"><span>Gir</span><span>D</span></div>
+        <div class="sp">i</div>
+        <div class="stk r"><span>sh Kumar</span><span>nesh</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l solo"><span>Dhanvi</span></div>
+        <div class="sp">k</div>
+        <div class="stk r solo"><span>&nbsp;</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l"><span>Mon</span><span>Dh</span></div>
+        <div class="sp">a</div>
+        <div class="stk r"><span>vi</span><span>rvik</span></div>
+      </div>
+
+      <div class="block">
+        <div class="stk l solo"><span>Avin</span></div>
+        <div class="sp">a</div>
+        <div class="stk r solo"><span>sh</span></div>
+      </div>
+
+    </div>
+    </div>
+    <div class="split-col split-about">
+      <span class="eyebrow">About Us</span>
+      <h2 class="section-title">We are the Aavula Family.</h2>
+      <p class="brothers">The brothers are Girish Kumar, Dinesh and Avinash.</p>
+      <p>Sushikaa Enterprises Pvt Ltd is a parent company built on family trust, with three brothers leading one shared vision. Our businesses span building materials and grooming, and we continue to grow with the same care and discipline.</p>
+      <div class="family-card">
+      <h3>The Sushikaa Family</h3>
+      <p>Dhanvik <span class="dot">&middot;</span> Dharshik <span class="dot">&middot;</span> Dharvik <span class="dot">&middot;</span> Moulik <span class="dot">&middot;</span> Sujatha <span class="dot">&middot;</span> Sudhakar <span class="dot">&middot;</span> Jo Druthika <span class="dot">&middot;</span> Asha <span class="dot">&middot;</span> Dinesh <span class="dot">&middot;</span> Avinash <span class="dot">&middot;</span> Monavi <span class="dot">&middot;</span> Girish Kumar <span class="dot">&middot;</span> Harshini</p>
+    </div>
+      <div class="glance">
+        <h4 class="glance-title">At a Glance</h4>
+        <div class="glance-grid">
+          <div class="glance-item"><span class="k">Parent Company</span><span class="v">Sushikaa Enterprises Pvt Ltd</span></div>
+          <div class="glance-item"><span class="k">Leadership</span><span class="v">Three brothers, one shared vision</span></div>
+          <div class="glance-item"><span class="k">Businesses</span><span class="v">Building materials and salon services</span></div>
+          <div class="glance-item"><span class="k">Location</span><span class="v">Chittoor District, Andhra Pradesh</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tint reveal" id="values">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Guides Us</span>
+      <h2 class="section-title">Our Values</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Motto</h3>
+        <p>Driven by a Shared Vision, we, the Three Brothers, stand shoulder to shoulder as the architects of a legacy. With unwavering togetherness as our foundation, we embark on a journey where our collective strength knows no bounds.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Commitment</h3>
+        <p>Our commitment to growth is unwavering, and our determination to expand into multiple areas is resolute. We see each challenge as an opportunity, each milestone as a stepping stone, and each success as a testament to our shared purpose.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Togetherness</h3>
+        <p>With unity as our compass, togetherness as our strength, and boundless ambition as our guiding star, we forge ahead into the future, a future where the Three Brothers' legacy continues to grow, prosper, and inspire.</p>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Vision</h3>
+        <p>Our company is not just a business; where unity breeds success, where togetherness fuels innovation, and where growth knows no limits. Welcome to a journey where three brothers dare to dream, and together, we achieve the extraordinary.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal" id="businesses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Where We Work</span>
+      <h2 class="section-title">Our Businesses</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="biz-grid">
+      <article class="biz">
+        <span class="type">Building Materials</span>
+        <h3>GDA Enterprises</h3>
+        <p>Steel and cement store supplying construction materials.</p>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=GDA+ENTERPRISES+Kollagunta+Andhra+Pradesh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Kollagunta
+        </a>
+      </article>
+      <article class="biz">
+        <span class="type">Salon</span>
+        <h3>Cheap &amp; Best Mens Salon</h3>
+        <p>Affordable, quality haircuts and grooming.</p>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cheap+%26+Best+Mens+Salon+Guntur+Brodipet" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Guntur
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact reveal" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="label">Address</span>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Aavula+family+house+Alathur+Annur+Andhra+Pradesh" target="_blank" rel="noopener">1-49, Alathur, Annur, Karvetinagaram, Chittoor, Andhra Pradesh, India, 517582</a></p>
+      </div>
+      <div class="contact-item">
+        <span class="label">Phone</span>
+        <p><a href="tel:+919949522292">+91 9949522292</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand">Sushikaa</span>
+    <p>Celebrating Unity, Forging Growth. Three Brothers, One Vision, Infinite Horizons.</p>
+    <p class="copy">&copy; 2026 Sushikaa Enterprises Pvt Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
